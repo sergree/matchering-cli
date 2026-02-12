@@ -98,6 +98,18 @@ optional arguments:
                         Set the internal sample rate (default: 44100 Hz)
 ```
 
+## Docker Usage
+
+1. Clone the repository.
+2. Put your track and reference file to `./var` directory.
+3. Execute:
+4. 
+```bash
+docker run -v "$PWD/var:/data" --rm $(docker build . -q) track.wav ref.wav mastered.wav --internal-sample-rate 48000
+```
+
+You may adjust `-v` value to any directory with your track and reference files.
+
 ### Visit **[Matchering main repo][matchering]** to learn more about it!
 
 ## A Coffee
