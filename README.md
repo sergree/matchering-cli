@@ -75,7 +75,7 @@ And then:
 
 ```
 usage: mg_cli.py [-h] [-b {16,24,32}] [--log LOG] [--no_limiter]
-                 [--dont_normalize]
+                 [--dont_normalize] [-r INTERNAL_SAMPLE_RATE]
                  target reference result
 
 Simple Matchering 2.0 Command Line Application
@@ -94,6 +94,8 @@ optional arguments:
   --no_limiter          Disables the limiter at the final stage of processing
   --dont_normalize      Disables normalization, if --no_limiter is set. Can
                         cause clipping if the bit depth is not 32
+  -r INTERNAL_SAMPLE_RATE, --internal-sample-rate INTERNAL_SAMPLE_RATE
+                        Set the internal sample rate (default: 44100 Hz)
 ```
 
 ### Visit **[Matchering main repo][matchering]** to learn more about it!

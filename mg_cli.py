@@ -12,6 +12,7 @@ Simple Matchering 2.0 Command Line Application.
 """
 
 import matchering as mg
+from matchering import Config
 from argparse import ArgumentParser
 import logging
 import sys
@@ -51,6 +52,13 @@ def parse_args():
         help="Disables normalization, if --no_limiter is set. "
         "Can cause clipping if the bit depth is not 32",
     )
+    parser.add_argument(
+        "-r",
+        "--internal-sample-rate",
+        type=int,
+        default=44100,
+        help="Set the internal sample rate (default: 44100 Hz)",
+    )
     return parser.parse_args()
 
 
@@ -87,9 +95,13 @@ def run(args, logger):
     logger.debug(f'Contributors: {", ".join(mg.__credits__)}')
 
     try:
+        config = Config()
+        config.internal_sample_rate = args.internal_sample_rate
+
         mg.process(
             target=args.target,
             reference=args.reference,
+            config=config,
             results=[
                 mg.Result(
                     args.result,
