@@ -82,9 +82,7 @@ def run(args, logger):
 
     bit_to_subtype = {16: "PCM_16", 24: "PCM_24", 32: "FLOAT"}
 
-    logger.debug(f"{mg.__title__} {mg.__version__}")
-    logger.debug(f"Maintained by {mg.__author__}: {mg.__email__}")
-    logger.debug(f'Contributors: {", ".join(mg.__credits__)}')
+    logger.debug(f"matchering {getattr(mg, '__version__', 'unknown')}")
 
     try:
         mg.process(
